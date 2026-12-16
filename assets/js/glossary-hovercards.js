@@ -81,6 +81,9 @@
 			return;
 		}
 
+		var maxWidth = Math.max( 0, viewportWidth - ( margin * 2 ) );
+		panel.style.setProperty( '--cat-panel-max-width', maxWidth + 'px' );
+
 		var rect = panel.getBoundingClientRect();
 		var shift = 0;
 
@@ -112,6 +115,7 @@
 		parts.panel.hidden = true;
 		parts.panel.style.removeProperty( '--cat-panel-shift' );
 		parts.panel.style.removeProperty( '--cat-arrow-shift' );
+		parts.panel.style.removeProperty( '--cat-panel-max-width' );
 	}
 
 	function closeAllExcept( activeItem ) {
