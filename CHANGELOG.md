@@ -7,6 +7,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed
+
+- Glossary hovercards now clamp horizontally inside the viewport on mobile and near desktop edges while keeping the pointer arrow aligned under the trigger (#38).
+- Glossary hovercards reset popover typography (`font-weight`, `font-style`, alignment) so terms matched inside `<strong>` or `<em>` prose do not make the tooltip body bold or italic (#38).
+
 ## [1.1.1] - 2026-10-19
 
 ### Fixed
