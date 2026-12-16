@@ -27,11 +27,17 @@
 	position: absolute;
 	left: 50%;
 	top: calc(100% + 11px);
-	transform: translateX(-50%);
+	transform: translateX(calc(-50% + var(--cat-panel-shift, 0px)));
 	z-index: 99999;
-	width: min(400px, 88vw);
+	box-sizing: border-box;
+	width: min(400px, calc(100vw - 24px));
 	padding: 18px 19px;
 	color: #1e1e1e;
+	font-weight: 400;
+	font-style: normal;
+	text-align: left;
+	letter-spacing: normal;
+	text-transform: none;
 	border: 1px solid transparent;
 	border-radius: 14px;
 	background:
@@ -47,7 +53,7 @@
 .cat-glossary-item-hidden-content::before {
 	content: '';
 	position: absolute;
-	left: 50%;
+	left: calc(50% + var(--cat-arrow-shift, 0px));
 	top: -11px;
 	width: 0;
 	height: 0;
@@ -61,7 +67,7 @@
 .cat-glossary-item-hidden-content::after {
 	content: '';
 	position: absolute;
-	left: 50%;
+	left: calc(50% + var(--cat-arrow-shift, 0px));
 	top: -8px;
 	width: 0;
 	height: 0;

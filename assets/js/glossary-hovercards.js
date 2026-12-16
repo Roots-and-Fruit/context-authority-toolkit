@@ -69,6 +69,36 @@
 		record.hide = 0;
 	}
 
+	function positionPanel( parts ) {
+		var panel = parts.panel;
+		var margin = 12;
+
+		panel.style.setProperty( '--cat-panel-shift', '0px' );
+		panel.style.setProperty( '--cat-arrow-shift', '0px' );
+
+		var viewportWidth = document.documentElement.clientWidth || window.innerWidth;
+		if ( ! viewportWidth ) {
+			return;
+		}
+
+		var rect = panel.getBoundingClientRect();
+		var shift = 0;
+
+		if ( rect.right > viewportWidth - margin ) {
+			shift = ( viewportWidth - margin ) - rect.right;
+		}
+
+		if ( rect.left + shift < margin ) {
+			shift = margin - rect.left;
+		}
+
+		panel.style.setProperty( '--cat-panel-shift', shift + 'px' );
+
+		var maxArrowShift = Math.max( 0, ( rect.width / 2 ) - 24 );
+		var arrowShift = Math.max( -maxArrowShift, Math.min( maxArrowShift, -shift ) );
+		panel.style.setProperty( '--cat-arrow-shift', arrowShift + 'px' );
+	}
+
 	function closeItem( item ) {
 		var parts = getItemParts( item );
 		if ( ! parts ) {
@@ -80,6 +110,8 @@
 		item.classList.remove( 'is-pinned' );
 		parts.trigger.setAttribute( 'aria-expanded', 'false' );
 		parts.panel.hidden = true;
+		parts.panel.style.removeProperty( '--cat-panel-shift' );
+		parts.panel.style.removeProperty( '--cat-arrow-shift' );
 	}
 
 	function closeAllExcept( activeItem ) {
@@ -101,6 +133,7 @@
 		item.classList.add( 'is-visible' );
 		parts.trigger.setAttribute( 'aria-expanded', 'true' );
 		parts.panel.hidden = false;
+		positionPanel( parts );
 	}
 
 	function scheduleOpen( item ) {
@@ -237,5 +270,14 @@
 			openItem( item );
 			item.classList.add( 'is-pinned' );
 		}
+	} );
+
+	window.addEventListener( 'resize', function() {
+		document.querySelectorAll( itemSelector + '.is-visible' ).forEach( function( item ) {
+			var parts = getItemParts( item );
+			if ( parts ) {
+				positionPanel( parts );
+			}
+		} );
 	} );
 }() );
